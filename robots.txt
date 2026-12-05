@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tovahansson05-sketch.github.io/my-digital-pet/sitemap.xml

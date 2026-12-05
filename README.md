@@ -10,6 +10,8 @@
 
 The workflow publishes only the website files (`index.html`, `styles.css`, `script.js`, and `images/`). It does not publish the Electron app or `node_modules`.
 
+The site includes a sitemap and search metadata to help search engines find it. Search listing and ranking are controlled by the search engines and may take time; publication does not guarantee a particular search result.
+
 ## Run locally
 
 - `npm start` starts the local website server.

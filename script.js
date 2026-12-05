@@ -1,6 +1,6 @@
 const pageHistory = [];
 let settingsPaused = false;
-let selectedCharacter = null;
+let selectedCharacter = "character1";
 let character1WaveTimeout;
 let draggedPet = null;
 let draggedPetPageId = null;
@@ -2275,3 +2275,4 @@ function updateTodayDate() {
 updateTodayDate();
 setInterval(updateTodayDate, 60_000);
 document.addEventListener("visibilitychange", updateTodayDate);
+updateSelectedPet("menu");
