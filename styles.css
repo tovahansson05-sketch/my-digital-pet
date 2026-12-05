@@ -2,16 +2,21 @@
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
 
 body {
   margin: 0;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100%;
+  min-height: 0;
   font-family: Arial, Helvetica, sans-serif;
   background: pink;
   user-select: none;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 body.electron-app {
@@ -175,8 +180,9 @@ body.electron-app {
 }
 
 .page {
-    min-height: 100vh;
-    min-height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     padding: 40px 20px;
     display: flex;
     flex-direction: column;
@@ -184,6 +190,9 @@ body.electron-app {
     justify-content: center;
     text-align: center;
     color: white;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 .hidden {
     display: none;
@@ -839,8 +848,9 @@ button:hover {
 
 @media (max-width: 1100px) {
   .page {
-    min-height: 100vh;
-    min-height: 100svh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
     padding:
       max(64px, env(safe-area-inset-top))
       max(14px, env(safe-area-inset-right))
@@ -1140,8 +1150,7 @@ body.electron-app .calendar-page {
     display: block;
     height: 100vh;
     height: 100dvh;
-    min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 0;
     padding: 0;
     overflow: hidden;
 }
@@ -1279,6 +1288,7 @@ body.electron-app .car-game-page {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   min-height: 0;
   padding: 0;
   display: block;
@@ -1299,6 +1309,7 @@ body.electron-app .car-game-page {
   display: block;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   border: 0;
   border-radius: 0;
   touch-action: none;
