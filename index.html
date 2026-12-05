@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Digital Pet</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <p id="health-warning" class="health-warning" role="alert" hidden>
+      Health too low!!!
+    </p>
+    <div class="window-bottom-line" aria-hidden="true"></div>
+    <div id="basketball-hoop" class="basketball-hoop" aria-label="Basketball hoop" hidden>
+      <div class="basketball-backboard"></div>
+      <div class="basketball-net"></div>
+      <div class="basketball-rim"></div>
+    </div>
+    <p id="basketball-message" class="basketball-message" aria-live="polite" hidden>
+      SLAM DUNK!
+    </p>
+
+    <section id="start" class="page start-background">
+      <h2>Welcome to My Digital Pet</h2>
+      <label id="startlabel">Hello, Let's Play</label>
+        <button id="StartBtn" class="characterbutton" onclick="showPage('character1')">
+          Start
+        </button>
+        <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+    </section>
+
+    <section id="character1" class="page character-page background-1 hidden">
+      <h1>choose your fighter</h1>
+      <h1>Character 1</h1>
+      <img
+        class="character-image"
+        src="images/Character1_Wave.png"
+        alt="Character 1"
+      />
+      <button class="select1Btn" onclick="showPage('character2')"> > </button>
+      <button class="continue2Btn" onclick="showPage('menu')">continue</button>
+      <button class="select2Btn" onclick="showPage('character3')"> < </button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+    </section>
+
+    <section id="character2" class="page character-page background-2 hidden">
+      <h1>choose your fighter</h1>
+      <h1>Character 2</h1>
+      <button class="select1Btn" onclick="showPage('character3')"> > </button>
+      <button class="continue2Btn" onclick="showPage('menu')">continue</button>
+      <button class="select2Btn" onclick="showPage('character1')"> < </button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+    </section>
+
+    <section id="character3" class="page character-page background-3 hidden">
+      <h1>choose your fighter</h1>
+      <h1>Character 3</h1>
+      <button class="select1Btn" onclick="showPage('character1')"> > </button>
+      <button class="continue2Btn" onclick="showPage('menu')">Continue</button>
+      <button class="select2Btn" onclick="showPage('character2')"> < </button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+    </section>
+
+
+    <section id="menu" class="page menu-background hidden">
+      <h3>Home</h3>
+      <h1>Ta hand om din digital pet</h1>
+      <div class="pet-stats">
+        <div class="happiness-status">
+          <p>Happiness: <span class="Happiness-count">100</span></p>
+          <div
+            class="happiness-meter"
+            role="progressbar"
+            aria-label="Pet happiness"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="100"
+          >
+            <div class="happiness-meter-fill" aria-hidden="true"></div>
+            <div class="health-meter-frame" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="health-status">
+          <p>Health: <span class="Health-count">100</span></p>
+          <div
+            class="health-meter"
+            role="progressbar"
+            aria-label="Pet health"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="100"
+          >
+            <div class="health-meter-fill" aria-hidden="true"></div>
+            <div class="health-meter-frame" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="button-grid">
+        <button onclick="decreaseHappieness()">retas</button>
+        <button onclick="showPage('sida1')">Kök</button>
+        <button onclick="showPage('sida2')">Sovrum</button>
+        <button onclick="showPage('sida5')">Store</button>
+        <button onclick="showPage('sida6')">Skrivbord</button>
+        <button onclick="showPage('sida7')">Gym</button>
+      </div>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+      <button class="back-btn" onclick="showPage('character1')">Back</button>
+    </section>
+
+    <section id="settings" class="page settings-background hidden">
+      <h1>Settings</h1>
+      <p>
+        <button class="settings-option selected" data-setting="volume" aria-pressed="true">
+          Music: <span class="Volym-meter">0</span>
+        </button>
+      </p>
+      <p>
+        <button class="settings-option" data-setting="sfx" aria-pressed="false">
+          SFX: <span class="SFX-meter">0</span>
+        </button>
+      </p>
+      <p>Select a setting, then use Arrow Up or Arrow Down to adjust the Volym.</p>
+      <button onclick="goBack()">Back</button>
+    </section>
+
+    <section id="sida1" class="page background-1 hidden">
+      <h3>Kök</h3>
+      <h1>Mata</h1>
+      <p>Mata din digitala pet!</p>
+      <aside class="kitchen-status-panel" aria-label="Pet needs">
+        <div class="kitchen-status">
+          <p>Hunger <span id="hunger" data-stat="hunger">100</span></p>
+          <div class="kitchen-meter-vertical">
+            <div class="kitchen-meter" role="progressbar" aria-label="Pet hunger" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div class="kitchen-meter-fill" data-meter="hunger" aria-hidden="true"></div>
+              <div class="health-meter-frame" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="kitchen-status">
+          <p>Thirst <span id="thirst" data-stat="thirst">100</span></p>
+          <div class="kitchen-meter-vertical">
+            <div class="kitchen-meter" role="progressbar" aria-label="Pet thirst" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div class="kitchen-meter-fill" data-meter="thirst" aria-hidden="true"></div>
+              <div class="health-meter-frame" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div class="button-grid kitchen-button-grid">
+       <div class="kitchen-action">
+         <div class="kitchen-parameters">
+           <p><span class="food-parameter-outline"><img class="food-parameter-icon" src="images/food-character1.png" alt="Food"></span> <span class="mat-count">0</span></p>
+          </div>
+         <button class="kitchen-icon-button kitchen-food-button" aria-label="Feed with food" onclick="feed(50); increaseHappiness(10); increaseHealth(25)">
+           <span class="food-parameter-outline" aria-hidden="true"><img class="food-parameter-icon" src="images/food-character1.png" alt=""></span>
+         </button>
+       </div>
+       <div class="kitchen-action">
+         <div class="kitchen-parameters">
+           <p><span class="treat-parameter-outline"><img class="treat-parameter-icon" src="images/treat-chips.png" alt="Treat"></span> <span class="treat-count">0</span></p>
+         </div>
+         <button class="kitchen-icon-button kitchen-treat-button" aria-label="Feed with a treat" onclick="feedTreat(25); increaseHappiness(25); decreaseHealth(25)"><span class="treat-parameter-outline" aria-hidden="true"><img class="treat-parameter-icon" src="images/treat-chips.png" alt=""></span></button>
+       </div>
+       <div class="kitchen-action">
+         <div class="kitchen-parameters">
+           <p><span class="water-parameter-outline"><img class="water-parameter-icon" src="images/water icon.png" alt="Water"></span> <span class="drinks-count">0</span></p>
+         </div>
+         <button class="kitchen-icon-button kitchen-water-button" aria-label="Give water" onclick="Drinking(50); increaseHappiness(10); increaseHealth(25)">
+           <span class="water-parameter-outline" aria-hidden="true"><img class="water-parameter-icon" src="images/water icon.png" alt=""></span>
+         </button>
+       </div>
+       <div class="kitchen-action">
+         <div class="kitchen-parameters">
+           <p><span class="soda-parameter-outline"><img class="soda-parameter-icon" src="images/soda icon.png" alt="Soda"></span> <span class="soda-count">0</span></p>
+         </div>
+         <button class="kitchen-icon-button kitchen-soda-button" aria-label="Give soda" onclick="DrinkingSoda(25); increaseHappiness(25); decreaseHealth(25)">
+           <span class="soda-parameter-outline" aria-hidden="true"><img class="soda-parameter-icon" src="images/soda icon.png" alt=""></span>
+         </button>
+       </div>
+      </div>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+      <button class="back-btn" onclick="goBack()">Back</button>
+    </section>
+
+    <section id="sida2" class="page background-2 hidden">
+      <h3>Sovrum</h3>
+      <h1>Sömn</h1>
+      <p>Sömn!</p>
+      <aside class="kitchen-status-panel sleep-status-panel" aria-label="Pet needs">
+        <div class="kitchen-status">
+          <p>Sleepiness <span id="sleepyness" data-stat="sleepyness">0</span></p>
+          <div class="kitchen-meter-vertical">
+            <div class="kitchen-meter" role="progressbar" aria-label="Pet sleepiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="kitchen-meter-fill" data-meter="sleepyness" aria-hidden="true"></div>
+              <div class="health-meter-frame" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <button onclick="sleepThenReturnToMenu(); increaseHappiness(25); increaseHealth(25)">Sleep</button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+    </section>
+
+    <section id="sida3" class="page background-3 hidden">
+      <h3>Dusch</h3>
+      <h1>Tvätta</h1>
+      <p>Tvätta din digitala pet!</p>
+      <aside class="wash-controls" aria-label="Washing supplies">
+        <p>Muddy: <span class="Muddy-count">0</span></p>
+        <p><span class="soap-parameter-outline soap-drag-item" role="button" tabindex="0" aria-label="Drag soap over your pet to clean it" onpointerdown="startSoapDrag(event)" onkeydown="useSoapWithKeyboard(event)"><img class="soap-parameter-icon" src="images/soap icon.png" alt=""></span> <span class="sapa-count">0</span></p>
+      </aside>
+      <button class="back-btn" onclick="showPage('sida7')">Back</button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>     
+    </section>
+
+    <section id="sida4" class="page background-4 hidden">
+      <h3>Playroom</h3>
+      <h1>Lek</h1>
+      <p>Lek med din digitala pet!</p>
+      <h1>Lets play a game!</h1>
+      <p>Playtime: <span class="Playtime-count">100</span></p>
+      <button onclick="showPage('Game1Menu')">Play</button>
+      <button class="back-btn" onclick="showPage('sida7')">Back</button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button> 
+    </section>
+
+    <section id="Game1Menu" class="page Game1 background-1 hidden">
+      <h1>Flappy Bird</h1>
+        <button class="select1Btn" onclick="showPage('Game2Menu')"> > </button>
+        <button class="continue2Btn" onclick="showPage('Game1')">Play</button>
+        <button class="select2Btn" onclick="showPage('sida4')"> < </button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button> 
+      <button class="back-btn" onclick="showPage('sida4')">Back</button>
+    </section>
+
+    <section id="Game2Menu" class="page Game2 background-1 hidden">
+      <h1>Car Race</h1>
+        <button class="select1Btn" onclick="showPage('Game3')"> > </button>
+        <button class="continue2Btn" onclick="showPage('Game2')">Play</button>
+        <button class="select2Btn" onclick="showPage('Game1Menu')"> < </button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+      <button class="back-btn" onclick="showPage('sida4')">Back</button> 
+    </section>
+
+    <section id="Game1" class="page game1-page hidden">
+      <div class="game1-background"></div>
+      <img src="images/bird.png" alt="Bird" class="bird" id="bird-1" />
+      <div class="message">
+        Click or press Enter to start
+        <p>Click, Arrow Up, or Space to flap</p>
+      </div>
+      <div id="bird-game-pause-overlay" class="game-pause-overlay" role="status" hidden>
+        <p>Paused<br><span>Press Enter to resume</span></p>
+      </div>
+      <div class="score">
+        <span class="score_title"></span>
+        <p aria-live="polite">Score: <span class="score_val">0</span></p>
+        <p aria-live="polite">Coin: <span class="Coin-count">0</span></p>
+      </div>
+      <button class="back-btn" onclick="goBack()">Back to games</button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button> 
+        <div class="car-game-controls">
+          <button id="bird-start">Start</button>
+          <button id="bird-up" aria-label="flap up">Flap</button>
+        </div>
+    </section>
+
+    <section id="Game2" class="page car-game-page background-1 hidden">
+      <h1>Car Game</h1>
+      <div class="message2">
+       <p>Use the Left and Right Arrow keys or the buttons to steer.</p>
+      </div>
+      <div class="car-game">
+        <canvas id="car-game-canvas" width="360" height="560" aria-label="Car driving game"></canvas>
+        <div id="car-game-countdown" class="car-game-countdown" role="status" aria-live="assertive" hidden></div>
+        <div id="car-game-level-complete" class="car-game-level-complete" role="status" hidden>
+          <p>Level 1 Complete!</p>
+        </div>
+        <div class="car-game-score" hidden>
+         <p aria-live="polite">Score: <span>0</span></p>
+        </div>
+        <div class="car-game-scorepaused" hidden>
+          <p aria-live="polite">Score: <span>0</span></p>
+        </div>
+        <p class="carGame-storePointsCollected" aria-live="polite" hidden>
+          Coin: <span id="carGameStorePointsCollectedValue">0</span>
+        </p>
+        <p class="carGame-storePointsCollectedPaused" aria-live="polite" hidden>
+          Coin: <span id="carGameStorePointsCollectedPausedValue">0</span>
+        </p>
+        <div class="car-game-controls">
+          <button id="car-left" aria-label="Steer left">Left</button>
+          <button id="car-start">Start</button>
+          <button id="car-right" aria-label="Steer right">Right</button>
+        </div>
+      </div>
+      <div class="message3">
+        <button class="game-back-btn" onclick="goBack()">Back to games</button>
+      </div>
+      <div id="car-game-pause-overlay" class="game-pause-overlay" role="status" hidden>
+        <p>Paused<br><span>Press Enter to resume</span></p>
+      </div>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+    </section>
+
+    <section id="Game3" class="page Game3 background-1 hidden">
+      <h1>Game 3</h1>
+      <div class="button-grid">
+        <button onclick="showPage('Game1Menu')">Next</button>
+        <button onclick="showPage('Game3Start')">Play</button>
+        <button onclick="goBack()">Back</button>
+      </div>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button> 
+    </section>
+
+     <section id="Game2Start" class="page Game2Start background-1 hidden">
+      <h1>Game 2</h1>
+      <button class="back-btn" onclick="goBack()">Back</button>
+    </section>
+
+    <section id="Game3Start" class="page Game3Start background-1 hidden">
+      <h1>Game 3</h1>
+      <button class="back-btn" onclick="goBack()">Back</button>
+    </section>
+
+    <section id="sida5" class="page background-5 hidden">
+      <h3>Store</h3>
+      <p class="store-points-display">Store points: <span id="Store">5</span></p>
+      <aside class="store-inventory" aria-label="Inventory">
+        <p><span class="soap-parameter-outline"><img class="soap-parameter-icon" src="images/soap icon.png" alt="Soap"></span> <span class="sapa-count">0</span></p>
+        <p><span class="food-parameter-outline"><img class="food-parameter-icon" src="images/food-character1.png" alt="Food"></span> <span class="mat-count">0</span></p>
+        <p><span class="treat-parameter-outline"><img class="treat-parameter-icon" src="images/treat-chips.png" alt="Treat"></span> <span class="treat-count">0</span></p>
+        <p><span class="Drinks-parameter-outline"><img class="water-parameter-icon" src="images/water icon.png" alt="Water"></span> <span class="drinks-count">0</span></p>
+        <p><span class="soda-parameter-outline"><img class="soda-parameter-icon" src="images/soda icon.png" alt="Soda"></span> <span class="soda-count">0</span></p>
+      </aside>
+      <button class="back-btn" onclick="goBack()">Back</button>
+      <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+      <div class="button-grid">
+       <button class="continue1Btn store-icon-button store-soap-button" aria-label="Buy soap" onclick="buySapa()"><span class="soap-parameter-outline" aria-hidden="true"><img class="soap-parameter-icon" src="images/soap icon.png" alt=""></span></button>
+       <button class="continue1Btn store-icon-button store-food-button" aria-label="Buy food" onclick="buyMat()"><span class="food-parameter-outline" aria-hidden="true"><img class="food-parameter-icon" src="images/food-character1.png" alt=""></span></button>
+       <button class="continue1Btn store-icon-button store-treat-button" aria-label="Buy Treat" onclick="buyTreat()"><span class="treat-parameter-outline" aria-hidden="true"><img class="treat-parameter-icon" src="images/treat-chips.png" alt=""></span></button>
+       <button class="continue1Btn store-icon-button store-water-button" aria-label="Buy water" onclick="buyDrinks()"><span class="water-parameter-outline" aria-hidden="true"><img class="water-parameter-icon" src="images/water icon.png" alt=""></span></button>
+       <button class="continue1Btn store-icon-button store-soda-button" aria-label="Buy soda" onclick="buySoda()"><span class="soda-parameter-outline" aria-hidden="true"><img class="soda-parameter-icon" src="images/soda icon.png" alt=""></span></button>
+       <button class="continue1Btn" onclick="showPage('Add-ons1')">Hats</button>
+      </div>
+    </section>
+
+    <section id="Add-ons1" class="page Add-ons1 background-7 hidden">
+      <h3>Add-ons</h3>
+      <p>Store points: <span id="Store">5</span></p>
+      <button class="back-btn" onclick="goBack()">Back</button>
+      <div class="button-grid">
+       <button class="continue1Btn" onclick="buyHat()">Buy Hat</button>
+       <button class="continue1Btn" onclick="showPage('Add-ons2')">Next</button>
+      </div>
+    </section>
+
+    <section id="Add-ons2" class="page Add-ons2 background-1 hidden">
+      <h1>Add-ons</h1>
+      <p>Store points: <span id="Store">5</span></p>
+      <button class="back-btn" onclick="goBack()">Back</button>
+      <div class="button-grid">
+       <button class="continue1Btn" onclick="buyHat()">buy</button>
+       <button class="continue1Btn" onclick="showPage('Add-ons3')">Next</button>
+      </div>
+    </section>
+
+    <section id="Add-ons3" class="page Add-ons3 background-1 hidden">
+      <h1>Add-ons</h1>
+      <p>Store points: <span id="Store">5</span></p>
+      <button class="back-btn" onclick="goBack()">Back</button>
+      <div class="button-grid">
+       <button class="continue1Btn" onclick="buyHat()">Buy</button>
+       <button class="continue1Btn" onclick="showPage('Add-ons1')">Next</button>
+      </div>
+    </section>
+
+    <section id="sida6" class="page calendar-page background-8 hidden">
+      <p>Today`s Date: <span id="Today"></span></p>
+      <h1>30-Day Calendar</h1>
+      <p>Choose a Day to open its diary.</p>
+      <div class="calendar-grid" aria-label="31-day calendar">
+        <button class="calendar-day" onclick="showPage('day1Diary')">1</button>
+        <button class="calendar-day" onclick="showPage('day2Diary')">2</button>
+        <button class="calendar-day" onclick="showPage('day3Diary')">3</button>
+        <button class="calendar-day" onclick="showPage('day4Diary')">4</button>
+        <button class="calendar-day" onclick="showPage('day5Diary')">5</button>
+        <button class="calendar-day" onclick="showPage('day6Diary')">6</button>
+        <button class="calendar-day" onclick="showPage('day7Diary')">7</button>
+        <button class="calendar-day" onclick="showPage('day8Diary')">8</button>
+        <button class="calendar-day" onclick="showPage('day9Diary')">9</button>
+        <button class="calendar-day" onclick="showPage('day10Diary')">10</button>
+        <button class="calendar-day" onclick="showPage('day11Diary')">11</button>
+        <button class="calendar-day" onclick="showPage('day12Diary')">12</button>
+        <button class="calendar-day" onclick="showPage('day13Diary')">13</button>
+        <button class="calendar-day" onclick="showPage('day14Diary')">14</button>
+        <button class="calendar-day" onclick="showPage('day15Diary')">15</button>
+        <button class="calendar-day" onclick="showPage('day16Diary')">16</button>
+        <button class="calendar-day" onclick="showPage('day17Diary')">17</button>
+        <button class="calendar-day" onclick="showPage('day18Diary')">18</button>
+        <button class="calendar-day" onclick="showPage('day19Diary')">19</button>
+        <button class="calendar-day" onclick="showPage('day20Diary')">20</button>
+        <button class="calendar-day" onclick="showPage('day21Diary')">21</button>
+        <button class="calendar-day" onclick="showPage('day22Diary')">22</button>
+        <button class="calendar-day" onclick="showPage('day23Diary')">23</button>
+        <button class="calendar-day" onclick="showPage('day24Diary')">24</button>
+        <button class="calendar-day" onclick="showPage('day25Diary')">25</button>
+        <button class="calendar-day" onclick="showPage('day26Diary')">26</button>
+        <button class="calendar-day" onclick="showPage('day27Diary')">27</button>
+        <button class="calendar-day" onclick="showPage('day28Diary')">28</button>
+        <button class="calendar-day" onclick="showPage('day29Diary')">29</button>
+        <button class="calendar-day" onclick="showPage('day30Diary')">30</button>
+        <button class="calendar-day" onclick="showPage('day31Diary')">31</button>
+
+      </div>
+      <button class="back-btn" onclick="showPage('menu')">Back</button>
+    </section>
+
+    <section id="day1Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 1 Diary</h1>
+        <label for="day1WritingArea">Write below</label>
+        <textarea id="day1WritingArea" class="calendar-diary-area" placeholder="Write your Day 1 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(1)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(1)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day2Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 2 Diary</h1>
+        <label for="day2WritingArea">Write below</label>
+        <textarea id="day2WritingArea" class="calendar-diary-area" placeholder="Write your Day 2 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(2)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(2)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day3Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 3 Diary</h1>
+        <label for="day3WritingArea">Write below</label>
+        <textarea id="day3WritingArea" class="calendar-diary-area" placeholder="Write your Day 3 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(3)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(3)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day4Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 4 Diary</h1>
+        <label for="day4WritingArea">Write below</label>
+        <textarea id="day4WritingArea" class="calendar-diary-area" placeholder="Write your Day 4 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(4)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(4)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day5Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 5 Diary</h1>
+        <label for="day5WritingArea">Write below</label>
+        <textarea id="day5WritingArea" class="calendar-diary-area" placeholder="Write your Day 5 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(5)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(5)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day6Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 6 Diary</h1>
+        <label for="day6WritingArea">Write below</label>
+        <textarea id="day6WritingArea" class="calendar-diary-area" placeholder="Write your Day 6 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(6)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(6)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day7Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 7 Diary</h1>
+        <label for="day7WritingArea">Write below</label>
+        <textarea id="day7WritingArea" class="calendar-diary-area" placeholder="Write your Day 7 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(7)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(7)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day8Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 8 Diary</h1>
+        <label for="day8WritingArea">Write below</label>
+        <textarea id="day8WritingArea" class="calendar-diary-area" placeholder="Write your Day 8 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(8)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(8)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day9Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 9 Diary</h1>
+        <label for="day9WritingArea">Write below</label>
+        <textarea id="day9WritingArea" class="calendar-diary-area" placeholder="Write your Day 9 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(9)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(9)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day10Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 10 Diary</h1>
+        <label for="day10WritingArea">Write below</label>
+        <textarea id="day10WritingArea" class="calendar-diary-area" placeholder="Write your Day 10 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(10)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(10)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day11Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 11 Diary</h1>
+        <label for="day11WritingArea">Write below</label>
+        <textarea id="day11WritingArea" class="calendar-diary-area" placeholder="Write your Day 11 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(11)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(11)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day12Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 12 Diary</h1>
+        <label for="day12WritingArea">Write below</label>
+        <textarea id="day12WritingArea" class="calendar-diary-area" placeholder="Write your Day 12 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(12)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(12)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day13Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 13 Diary</h1>
+        <label for="day13WritingArea">Write below</label>
+        <textarea id="day13WritingArea" class="calendar-diary-area" placeholder="Write your Day 13 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(13)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(13)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day14Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 14 Diary</h1>
+        <label for="day14WritingArea">Write below</label>
+        <textarea id="day14WritingArea" class="calendar-diary-area" placeholder="Write your Day 14 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(14)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(14)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day15Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 15 Diary</h1>
+        <label for="day15WritingArea">Write below</label>
+        <textarea id="day15WritingArea" class="calendar-diary-area" placeholder="Write your Day 15 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(15)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(15)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day16Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 16 Diary</h1>
+        <label for="day16WritingArea">Write below</label>
+        <textarea id="day16WritingArea" class="calendar-diary-area" placeholder="Write your Day 16 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(16)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(16)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day17Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 17 Diary</h1>
+        <label for="day17WritingArea">Write below</label>
+        <textarea id="day17WritingArea" class="calendar-diary-area" placeholder="Write your Day 17 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(17)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(17)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day18Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 18 Diary</h1>
+        <label for="day18WritingArea">Write below</label>
+        <textarea id="day18WritingArea" class="calendar-diary-area" placeholder="Write your Day 18 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(18)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(18)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day19Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 19 Diary</h1>
+        <label for="day19WritingArea">Write below</label>
+        <textarea id="day19WritingArea" class="calendar-diary-area" placeholder="Write your Day 19 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(19)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(19)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day20Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 20 Diary</h1>
+        <label for="day20WritingArea">Write below</label>
+        <textarea id="day20WritingArea" class="calendar-diary-area" placeholder="Write your Day 20 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(20)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(20)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day21Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 21 Diary</h1>
+        <label for="day21WritingArea">Write below</label>
+        <textarea id="day21WritingArea" class="calendar-diary-area" placeholder="Write your Day 21 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(21)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(21)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day22Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 22 Diary</h1>
+        <label for="day22WritingArea">Write below</label>
+        <textarea id="day22WritingArea" class="calendar-diary-area" placeholder="Write your Day 22 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(22)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(22)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day23Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 23 Diary</h1>
+        <label for="day23WritingArea">Write below</label>
+        <textarea id="day23WritingArea" class="calendar-diary-area" placeholder="Write your Day 23 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(23)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(23)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day24Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 24 Diary</h1>
+        <label for="day24WritingArea">Write below</label>
+        <textarea id="day24WritingArea" class="calendar-diary-area" placeholder="Write your Day 24 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(24)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(24)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day25Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 25 Diary</h1>
+        <label for="day25WritingArea">Write below</label>
+        <textarea id="day25WritingArea" class="calendar-diary-area" placeholder="Write your Day 25 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(25)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(25)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day26Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 26 Diary</h1>
+        <label for="day26WritingArea">Write below</label>
+        <textarea id="day26WritingArea" class="calendar-diary-area" placeholder="Write your Day 26 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(26)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(26)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day27Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 27 Diary</h1>
+        <label for="day27WritingArea">Write below</label>
+        <textarea id="day27WritingArea" class="calendar-diary-area" placeholder="Write your Day 27 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(27)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(27)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day28Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 28 Diary</h1>
+        <label for="day28WritingArea">Write below</label>
+        <textarea id="day28WritingArea" class="calendar-diary-area" placeholder="Write your Day 28 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(28)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(28)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day29Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 29 Diary</h1>
+        <label for="day29WritingArea">Write below</label>
+        <textarea id="day29WritingArea" class="calendar-diary-area" placeholder="Write your Day 29 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(29)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(29)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day30Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 30 Diary</h1>
+        <label for="day30WritingArea">Write below</label>
+        <textarea id="day30WritingArea" class="calendar-diary-area" placeholder="Write your Day 30 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(30)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(30)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="day31Diary" class="page dairy-page background-6 hidden">
+      <div class="dairy-document">
+        <p>Today`s Date: <span id="Today"></span></p>
+        <h1>Day 31 Diary</h1>
+        <label for="day31WritingArea">Write below</label>
+        <textarea id="day31WritingArea" class="calendar-diary-area" placeholder="Write your Day 31 diary..."></textarea>
+        <div class="button-grid">
+          <button onclick="saveCalendarDiary(31)">Save Diary</button>
+          <button onclick="downloadCalendarDiary(31)">Download</button>
+        </div>
+        <button class="back-btn" onclick="showPage('sida6')">Back to calendar</button>
+      </div>
+    </section>
+
+    <section id="sida7" class="page gym-page background-7 hidden">
+      <h3>Gym</h3>
+      <aside class="kitchen-status-panel gym-status-panel" aria-label="Pet needs">
+        <div class="kitchen-status">
+          <p>Playtime <span class="Playtime-count" data-stat="playtime">100</span></p>
+          <div class="kitchen-meter-vertical">
+            <div class="kitchen-meter" role="progressbar" aria-label="Pet playtime" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div class="kitchen-meter-fill" data-meter="playtime" aria-hidden="true"></div>
+              <div class="health-meter-frame" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="kitchen-status">
+          <p>Muddy <span class="Muddy-count" data-stat="muddy">0</span></p>
+          <div class="kitchen-meter-vertical">
+            <div class="kitchen-meter" role="progressbar" aria-label="Pet muddiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="kitchen-meter-fill" data-meter="muddy" aria-hidden="true"></div>
+              <div class="health-meter-frame" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <p>Sapa: <span class="sapa-count">0</span></p>
+     <div class="button-grid">
+       <button onclick="showPage('sida4')">Lek</button>
+       <button onclick="showPage('sida3')">Tvätta</button>
+       <button onclick="increaseHealth();  increaseMuddy()">Train</button>
+       <button class="back-btn" onclick="showPage('menu')">Back</button>
+     </div>
+     <button class="settings-btn" onclick="showPage('settings')">Settings</button>
+    </section>
+    <div
+      id="selected-pet"
+      class="selected-pet"
+      onpointerdown="startPetDrag(event)"
+      hidden
+    >
+      <img src="images/Character1_Basic_Slow%202.png" alt="" draggable="false" />
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

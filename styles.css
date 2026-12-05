@@ -1,0 +1,1378 @@
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: pink;
+  user-select: none;
+}
+
+body.electron-app {
+  -webkit-app-region: drag;
+}
+
+.window-bottom-line {
+  position: fixed;
+  right: 0;
+  bottom: 1cm;
+  left: 0;
+  z-index: 3;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.basketball-hoop {
+  position: fixed;
+  top: 16%;
+  left: 25%;
+  right: auto;
+  z-index: 3;
+  width: 140px;
+  height: 110px;
+  pointer-events: none;
+}
+
+.basketball-backboard {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  width: 70px;
+  height: 48px;
+  border: 5px solid white;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 15%);
+}
+
+.basketball-net {
+  position: absolute;
+  top: 27px;
+  left: 18px;
+  width: 104px;
+  height: 66px;
+  border-right: 2px solid white;
+  border-bottom: 2px solid white;
+  border-left: 2px solid white;
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+
+.basketball-rim {
+  position: absolute;
+  top: 38px;
+  left: 8px;
+  width: 124px;
+  height: 22px;
+  border: 6px solid #f97316;
+  border-radius: 50%;
+}
+
+.basketball-hoop.dunked .basketball-rim {
+  border-color: #facc15;
+}
+
+.basketball-hoop.dunked {
+  animation: hoop-impact 0.45s ease-out;
+}
+
+.basketball-hoop.dunked .basketball-net {
+  animation: net-swish 0.55s ease-out;
+}
+
+.basketball-message {
+  position: fixed;
+  top: calc(16% + 118px);
+  left: 25%;
+  right: auto;
+  z-index: 5;
+  margin: 0;
+  color: #facc15;
+  font-size: clamp(18px, 3vw, 30px);
+  font-weight: 900;
+  text-shadow: 2px 2px #111;
+  pointer-events: none;
+}
+
+.basketball-message:not([hidden]) {
+  animation: dunk-message-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes hoop-impact {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(8px) rotate(2deg); }
+  65% { transform: translateY(-3px) rotate(-1deg); }
+}
+
+@keyframes net-swish {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  35% { transform: scaleX(0.82) scaleY(0.78); }
+  70% { transform: scaleX(1.08) scaleY(1.12); }
+}
+
+@keyframes dunk-message-pop {
+  0% { opacity: 0; transform: scale(0.4) translateY(16px); }
+  70% { opacity: 1; transform: scale(1.15) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+#startlabel {
+  display: block;
+  text-align: center;
+  font-size: 2em;
+}
+
+#Btncontainer {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#StartBtn {
+  color: #7c1730;
+  background-color: #ffa8b7;
+  bottom: 300px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.characterbutton{
+    position: absolute;
+    bottom: 300px;
+    justify-content: center;
+    align-items: center;
+}
+
+#StartBtn:hover {
+  background-color: #fe4060;
+}
+
+.settings-btn {
+  position: fixed;
+  top: 40px;
+  right: 35px;
+  z-index: 5;
+  padding: 10px 10px;
+  font-size: 10px;
+}
+
+.settings-option {
+  min-width: 180px;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+}
+
+.settings-option.selected {
+  outline: 3px solid #facc15;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.page {
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+.hidden {
+    display: none;
+}
+.start-background {
+    background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+}
+
+/* Menyn */
+.menu-background {
+    background: linear-gradient(135deg, #064e3b, #16a34a);
+}
+
+/* Sex olika sidbakgrunder */
+.background-1 {
+    background: #2563eb;
+}
+
+#sida1 {
+    position: relative;
+}
+
+#sida1 .kitchen-action .kitchen-parameters {
+    position: absolute;
+    right: 18px;
+    margin: 0;
+}
+
+#sida1 .kitchen-action:nth-child(1) .kitchen-parameters {
+    top: 150px;
+}
+
+#sida1 .kitchen-action:nth-child(2) .kitchen-parameters {
+    top: 200px;
+}
+
+#sida1 .kitchen-action:nth-child(3) .kitchen-parameters {
+    top: 250px;
+}
+
+#sida1 .kitchen-action:nth-child(4) .kitchen-parameters {
+    top: 300px;
+}
+
+.background-2 {
+    background: #9333ea;
+}
+
+.background-3 {
+    background: #db2777;
+}
+
+.background-4 {
+    background: #ea580c;
+}
+
+.background-5 {
+    background: #0f766e;
+}
+
+.background-6 {
+    background: #374151;
+}
+
+.background-7 {
+background:red
+}
+
+.character-image {
+    width: min(40vw, 220px);
+    height: min(40vw, 220px);
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.selected-pet {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 4;
+    width: min(22vw, 130px);
+    height: min(22vw, 130px);
+    pointer-events: none;
+    touch-action: none;
+    user-select: none;
+}
+
+.selected-pet img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+.selected-pet.centered {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: min(60vw, 360px);
+    height: min(60vw, 360px);
+    transform: translate(-50%, -50%);
+}
+
+.selected-pet.draggable {
+    pointer-events: none;
+    width: min(60vw, 360px);
+    height: min(60vw, 360px);
+}
+
+.selected-pet.wash-page-pet {
+    width: min(60vw, 360px);
+    height: min(60vw, 360px);
+}
+
+.selected-pet.draggable::before {
+    pointer-events: none;
+}
+
+.selected-pet.draggable::after {
+    position: absolute;
+    z-index: 2;
+    inset: 38% 30% 26%;
+    content: "";
+    pointer-events: auto;
+    cursor: grab;
+}
+
+body.electron-app .selected-pet.draggable,
+body.electron-app .selected-pet.draggable::after {
+    -webkit-app-region: no-drag;
+}
+
+.selected-pet.dragging::after {
+    cursor: grabbing;
+}
+
+.character-page .select1Btn,
+.character-page .select2Btn,
+.character-page .continue2Btn {
+    bottom: 32px;
+}
+
+.character-page .select1Btn {
+    right: 35px;
+}
+
+.character-page .select2Btn {
+    left: 35px;
+}
+
+.character-page .continue2Btn {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Rubriker och text */
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* De sex knapparna */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(120px, 200px));
+    gap: 15px;
+    margin: 25px 0;
+    width: 100%;
+    max-width: 430px;
+}
+
+.kitchen-action {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kitchen-parameters {
+    min-height: 1.4em;
+    font-size: 14px;
+}
+
+.kitchen-parameters p {
+    margin: 0;
+}
+
+.food-parameter-outline {
+    position: relative;
+    display: inline-block;
+    width: 49.06px;
+    height: 41.8px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.food-parameter-icon {
+    position: absolute;
+    top: -39.7px;
+    left: -50.63px;
+    width: 148px;
+    height: 142px;
+}
+
+#sida5 .store-inventory .food-parameter-icon {
+    transform: scale(0.65);
+}
+
+.treat-parameter-outline {
+    position: relative;
+    display: inline-block;
+    width: 39.5px;
+    height: 48.5px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.treat-parameter-icon {
+    position: absolute;
+    top: -18.98px;
+    left: -41.91px;
+    width: 112.32px;
+    height: 84.24px;
+}
+
+.soda-parameter-outline {
+    position: relative;
+    display: inline-block;
+    width: 23.3px;
+    height: 44.2px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.soda-parameter-icon {
+    position: absolute;
+    top: -11.15px;
+    left: -36.5px;
+    width: 108px;
+    height: 81px;
+}
+
+.water-parameter-outline,
+.Drinks-parameter-outline {
+    position: relative;
+    display: inline-block;
+    width: 23.3px;
+    height: 48.5px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.water-parameter-icon {
+    position: absolute;
+    top: -27.88px;
+    left: -67.56px;
+    width: 148px;
+    height: 111px;
+}
+
+.soap-parameter-outline {
+    position: relative;
+    display: inline-block;
+    width: 40.5px;
+    height: 39.35px;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.soap-drag-item {
+    box-sizing: border-box;
+    width: 40.5px;
+    height: 39.35px;
+    cursor: grab;
+    touch-action: none;
+}
+
+body.electron-app .soap-drag-item {
+    -webkit-app-region: no-drag;
+}
+
+.soap-drag-item .soap-parameter-icon {
+    pointer-events: none;
+}
+
+.soap-drag-item.dragging {
+    position: fixed;
+    z-index: 20;
+    margin: 0;
+    cursor: grabbing;
+}
+
+.soap-parameter-icon {
+    position: absolute;
+    top: -15.05px;
+    left: -31.75px;
+    width: 108px;
+    height: 81px;
+}
+
+#sida5 .store-points-display {
+    position: fixed;
+    top: 76px;
+    right: 35px;
+    z-index: 5;
+    margin: 0;
+}
+
+#sida5 .store-inventory {
+    position: fixed;
+    top: 92px;
+    left: 18px;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    text-align: left;
+}
+
+#sida5 .store-inventory p {
+    margin: 0;
+}
+
+.kitchen-status-panel {
+    position: absolute;
+    top: 92px;
+    left: 18px;
+    z-index: 2;
+    display: flex;
+    gap: 4px;
+}
+
+.gym-status-panel {
+    top: 92px;
+}
+
+.kitchen-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.kitchen-status p {
+    margin: 0;
+}
+
+.kitchen-meter {
+    position: relative;
+    width: 180px;
+    height: 24px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.kitchen-meter-vertical {
+    position: relative;
+    width: 24px;
+    height: 180px;
+}
+
+.kitchen-meter-vertical .kitchen-meter {
+    position: absolute;
+    top: calc(50% - 12px);
+    left: calc(50% - 90px);
+    transform: rotate(-90deg);
+    transform-origin: center;
+}
+
+.kitchen-meter-fill {
+    position: absolute;
+    top: 33%;
+    right: auto;
+    bottom: 33%;
+    left: 8%;
+    width: 88%;
+    border-radius: 999px;
+    background: #22c55e;
+    transition: background-color 0.3s ease;
+}
+
+#sida1 .kitchen-action .continue1Btn {
+    width: 100%;
+    margin: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 15px;
+}
+
+#sida1 .kitchen-action .kitchen-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: fit-content;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+}
+
+#sida1 .kitchen-action .kitchen-food-button {
+    width: 62px;
+    height: 53px;
+}
+
+#sida1 .kitchen-action .kitchen-treat-button {
+    width: 40px;
+    height: 49px;
+}
+
+#sida1 .kitchen-action .kitchen-water-button {
+    width: 30px;
+    height: 61px;
+}
+
+#sida1 .kitchen-action .kitchen-soda-button {
+    width: 30px;
+    height: 56px;
+}
+
+#sida3 .wash-controls {
+    position: absolute;
+    top: calc(50% - 72px);
+    left: 18px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+}
+
+#sida3 > h3,
+#sida3 > h1,
+#sida3 > p {
+    position: absolute;
+    left: 50%;
+    width: max-content;
+    margin: 0;
+    transform: translateX(-50%);
+}
+
+#sida3 > h3 {
+    top: 34px;
+}
+
+#sida3 > h1 {
+    top: 68px;
+}
+
+#sida3 > p {
+    top: 122px;
+}
+
+#sida3 .wash-controls p {
+    margin: 0;
+}
+
+#sida1 .kitchen-action .kitchen-icon-button:hover {
+    opacity: 1;
+    transform: none;
+}
+
+.kitchen-icon-button .food-parameter-outline,
+.kitchen-icon-button .water-parameter-outline,
+.kitchen-icon-button .soda-parameter-outline {
+    pointer-events: none;
+    transform: scale(1.25);
+}
+
+#sida1 .kitchen-food-button .food-parameter-outline {
+    width: 49.06px;
+    height: 41.8px;
+}
+
+#sida5 .store-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+}
+
+#sida5 .store-icon-button .food-parameter-outline,
+#sida5 .store-icon-button .treat-parameter-outline,
+#sida5 .store-icon-button .water-parameter-outline,
+#sida5 .store-icon-button .soda-parameter-outline,
+#sida5 .store-icon-button .soap-parameter-outline {
+    flex: none;
+    transform: scale(1.25);
+}
+
+.kitchen-icon-button .food-parameter-outline img,
+.kitchen-icon-button .water-parameter-outline img,
+.kitchen-icon-button .soda-parameter-outline img {
+    pointer-events: none;
+}
+
+#menu .pet-stats {
+  position: absolute;
+  top: 100px;
+  left: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(160px, 30%);
+  text-align: left;
+}
+
+#menu > h3,
+#menu > h1,
+#menu > .button-grid {
+  width: calc(100% - 220px);
+  margin-left: 220px;
+  align-self: flex-end;
+}
+
+#menu > h1 {
+  font-size: clamp(24px, 4vw, 38px);
+}
+
+#menu .health-status,
+#menu .happiness-status {
+  width: 100%;
+  font-size: 14px;
+}
+
+#menu .health-meter,
+#menu .happiness-meter {
+  width: 100%;
+  height: 20px;
+  margin: 0;
+}
+
+/* Alla knappar */
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 16px 22px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    
+}
+
+.button-grid button {
+    background: white;
+    color: #1f2937;
+    min-height: 60px;
+    margin-top: 20px;
+}
+
+.primary-btn {
+    display: flex;
+    background: #facc15;
+    color: #1f2937;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    margin-top: 20px;
+    position:absolute;
+    top: 12px;
+    right:auto;
+    left: 20px;
+}
+.continue1Btn{
+     display: flex;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+}
+.continue2Btn {
+    position: absolute;
+    justify-content: center;
+    align-items: center;
+    bottom: 260px;
+}
+
+.select1Btn{
+    position: absolute;
+    background: #facc15;
+    color: #1f2937;
+    justify-content: center;
+    align-items: center; 
+    right: 180px;
+    bottom: 260px;
+}   
+
+.select2Btn{
+    position: absolute;
+    background: #facc15;
+    color: #1f2937;
+    justify-content: center;
+    align-items: center; 
+    left: 180px;
+    bottom: 260px;
+    
+}
+
+/* Effekt när muspekaren är över knappen */
+button:hover {
+    opacity: 0.85;
+    transform: scale(1.04);
+}
+
+/* Anpassa till små mobilskärmar */
+@media (max-width: 360px) {
+    .button-grid {
+        grid-template-columns: 1fr;
+        max-width: 260px;
+    }
+
+    .page {
+        padding: 25px 15px;
+    }
+
+    #menu .pet-stats {
+        left: 15px;
+        width: 115px;
+    }
+
+    #menu > h3,
+    #menu > h1,
+    #menu > .button-grid {
+        width: calc(100% - 150px);
+        margin-left: 150px;
+    }
+
+    #menu .button-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.app {
+    padding: 16px;
+}
+
+body.electron-app button,
+body.electron-app input,
+body.electron-app textarea,
+body.electron-app select {
+  -webkit-app-region: no-drag;
+}
+
+button {
+  cursor: pointer;
+}
+
+.health-warning {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  margin: 0;
+  padding: 10px 16px;
+  border: 2px solid #7f1d1d;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+body.electron-app .dairy-page {
+  -webkit-app-region: no-drag;
+}
+
+.dairy-document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 520px);
+}
+
+#writingArea {
+  width: 100%;
+  min-height: 240px;
+  padding: 12px;
+  border: 2px solid #374151;
+  border-radius: 8px;
+  background: white;
+  color: #1f2937;
+  font: inherit;
+  resize: vertical;
+  user-select: text;
+  cursor: text;
+}
+
+.calendar-page {
+  overflow-y: auto;
+}
+
+body.electron-app .calendar-page {
+  -webkit-app-region: no-drag;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(44px, 1fr));
+  gap: 10px;
+  width: min(100%, 420px);
+  margin: 20px auto;
+}
+
+.calendar-day {
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px;
+  border: 2px solid white;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1f2937;
+}
+
+.calendar-today-date {
+  display: block;
+  margin-top: 3px;
+  font-size: 8px;
+  font-weight: normal;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.calendar-day:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.calendar-diary-area {
+  width: 100%;
+  min-height: 240px;
+  padding: 12px;
+  border: 2px solid #374151;
+  border-radius: 8px;
+  background: white;
+  color: #1f2937;
+  font: inherit;
+  resize: vertical;
+  user-select: text;
+  cursor: text;
+}
+
+.game1-background {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    background: url('images/background.png.jpg') no-repeat center center;
+    background-size: cover;
+    z-index: 0;
+}
+
+.game1-page {
+    position: relative;
+    display: block;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 0;
+    overflow: hidden;
+}
+
+.game1-page.hidden {
+    display: none;
+}
+
+.game-pause-overlay {
+ position: fixed;
+ inset: 0;
+ z-index: 8;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: rgba(0, 0, 0, 0.12);
+ color: white;
+ pointer-events: none;
+}
+
+.game-pause-overlay[hidden] {
+ display: none;
+}
+
+.game-pause-overlay p {
+ margin: 0;
+ padding: 14px 20px;
+ border-radius: 10px;
+ background: rgba(0, 0, 0, 0.3);
+ font-size: 22px;
+ font-weight: bold;
+ line-height: 1.6;
+}
+
+.game-pause-overlay span {
+ font-size: 14px;
+ font-weight: normal;
+}
+
+#Game1 .bird {
+    position: absolute;
+    top: 40%;
+    left: 25%;
+    width: 60px;
+    height: 44px;
+    z-index: 2;
+}
+
+#Game1 .pipe_sprite {
+    position: absolute;
+    width: 60px;
+    background: radial-gradient(lightgreen 50%, green);
+    border: 5px solid black;
+    z-index: 1;
+}
+
+#Game1 .store-point {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff3a3;
+    border-radius: 50%;
+    background: #facc15;
+    color: #713f12;
+    font-size: 13px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+#Game1 .message {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    color: black;
+    text-align: center;
+}
+
+#Game1 .messageStyle {
+    color: white;
+    padding: 30px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 5%;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+#Game1 .score {
+    position: fixed;
+    top: 90px;
+    left: 25px;
+    height: 5vh;
+    font-weight: 100;
+    font-size: 24px;
+    color: white;
+    z-index: 3;
+    margin: 10px;
+    -webkit-text-stroke-width: 2px;
+    -webkit-text-stroke-color: black;
+}
+
+#Game1 .score p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+#Game1 .score_val {
+    color: green;
+    font-weight: bold;
+    left: 25px;
+    top: 90px;
+}
+#Game1 .Coin-count {
+    color: gold;
+    font-weight: bold;
+    left: 25px;
+    top: 90px;
+}
+
+.game-back-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 4;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+}
+
+body.electron-app .car-game-page {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  padding: 0;
+  display: block;
+  -webkit-app-region: no-drag;
+  overflow: hidden;
+}
+
+.car-game-page.hidden {
+  display: none;
+}
+
+.car-game {
+  position: absolute;
+  inset: 0;
+}
+
+#car-game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+  touch-action: none;
+}
+
+.car-game-countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  font-size: clamp(64px, 18vw, 120px);
+  font-weight: bold;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.car-game-countdown[hidden] {
+  display: none;
+}
+
+.car-game-level-complete {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  color: white;
+  font-size: clamp(32px, 8vw, 56px);
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.car-game-level-complete[hidden] {
+  display: none;
+}
+
+#Game2 > h1,
+#Game2 > p {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  margin: 0;
+  padding: 8px 12px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  color: white;
+  pointer-events: none;
+}
+
+#Game2 > h1 {
+  top: 12px;
+}
+
+#Game2 > p {
+  top: 68px;
+  max-width: calc(100vw - 24px);
+  font-size: 11px;
+}
+
+#Game2 .message2 {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  z-index: 2;
+  max-width: calc(100vw - 24px);
+  transform: translateX(-50%);
+  color: white;
+  text-align: center;
+  pointer-events: none;
+}
+
+#Game2 .message2 p {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  font-size: 14px;
+}
+.message3 {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 6;
+  width: auto;
+  margin: 0;
+  transform: none;
+}
+
+#Game2 .message3[hidden] {
+  display: none;
+}
+
+.message3 p {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+
+.car-game-score {
+  position: fixed;
+  top: 22px;
+  left: 65px;
+  z-index: 2;
+  margin: 0;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+  padding: 10px;
+}
+.car-game-scorepaused {
+  position: fixed;
+  top: 102px;
+  left: 290px;
+  z-index: 2;
+  margin: 0;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+  padding: 4px;
+}
+
+.car-game-score p {
+  margin: 0;
+}
+
+#Game2 .carGame-storePointsCollected {
+  position: fixed;
+  top: 76px;
+  left: 65px;
+  z-index: 5;
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+}
+#Game2 .carGame-storePointsCollectedPaused {
+  position: fixed;
+  top: 156px;
+  left: 290px;
+  z-index: 5;
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.car-game-controls {
+  position: absolute;
+  right: 0;
+  bottom: 60px;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.car-game-controls button {
+  min-width: 84px;
+  padding: 10px 14px;
+  touch-action: none;
+}
+
+#Game2 .game-back-btn {
+  position: absolute;
+  top: 12px;
+  right: auto;
+  left: 12px;
+}
+
+#Game2 .message3 .game-back-btn {
+  position: static;
+}
+
+.health-status,
+.happiness-status {
+  min-width: 0;
+  align-self: center;
+}
+
+.health-status p,
+.happiness-status p {
+  margin: 0 0 8px;
+}
+
+.health-meter,
+.happiness-meter {
+  position: relative;
+  width: 90%;
+  height: 24px;
+  margin-inline: auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.health-meter-frame {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.health-meter-fill {
+  position: absolute;
+  top: 33%;
+  right: 4%;
+  bottom: 33%;
+  left: 8%;
+  border-radius: 999px;
+  background: #22c55e;
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.happiness-meter-fill {
+  position: absolute;
+  top: 33%;
+  right: 4%;
+  bottom: 33%;
+  left: 8%;
+  border-radius: 999px;
+  background: #22c55e;
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
+}
+
+.health-meter-frame {
+  z-index: 1;
+  background-image: url("images/bar-frame%202.png");
+  background-position: 40% 38%;
+  background-size: 150% 700%;
+}
+
+@media (max-width: 360px) {
+  .health-status,
+  .happiness-status {
+    grid-column: 1;
+  }
+}
