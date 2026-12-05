@@ -2,6 +2,11 @@
   box-sizing: border-box;
 }
 
+:root {
+  --control-gap: 12px;
+  --page-top-space: max(88px, calc(env(safe-area-inset-top) + 64px));
+}
+
 html {
   width: 100%;
   height: 100%;
@@ -142,15 +147,14 @@ body.electron-app {
 #StartBtn {
   color: #7c1730;
   background-color: #ffa8b7;
-  bottom: 300px;
   text-align: center;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 .characterbutton{
-    position: absolute;
-    bottom: 300px;
+    position: static;
+    margin-top: var(--control-gap);
     justify-content: center;
     align-items: center;
 }
@@ -161,8 +165,8 @@ body.electron-app {
 
 .settings-btn {
   position: fixed;
-  top: 40px;
-  right: 35px;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
   z-index: 5;
   padding: 10px 10px;
   font-size: 10px;
@@ -183,11 +187,12 @@ body.electron-app {
     height: 100vh;
     height: 100dvh;
     min-height: 0;
-    padding: 40px 20px;
+    padding: var(--page-top-space) 20px 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: var(--control-gap);
     text-align: center;
     color: white;
     overflow-x: hidden;
@@ -337,18 +342,35 @@ body.electron-app .selected-pet.draggable::after {
 .character-page .select1Btn,
 .character-page .select2Btn,
 .character-page .continue2Btn {
-    bottom: 32px;
+    bottom: max(20px, env(safe-area-inset-bottom));
 }
 
-.character-page .select1Btn {
-    right: 35px;
+.character-page .select1Btn,
+#Game1Menu .select1Btn,
+#Game2Menu .select1Btn {
+    right: max(16px, calc((100% - 430px) / 2));
+    left: auto;
 }
 
-.character-page .select2Btn {
-    left: 35px;
+.character-page .select2Btn,
+#Game1Menu .select2Btn,
+#Game2Menu .select2Btn {
+    right: auto;
+    left: max(16px, calc((100% - 430px) / 2));
 }
 
-.character-page .continue2Btn {
+#Game1Menu .select1Btn,
+#Game1Menu .select2Btn,
+#Game1Menu .continue2Btn,
+#Game2Menu .select1Btn,
+#Game2Menu .select2Btn,
+#Game2Menu .continue2Btn {
+    bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+.character-page .continue2Btn,
+#Game1Menu .continue2Btn,
+#Game2Menu .continue2Btn {
     left: 50%;
     transform: translateX(-50%);
 }
@@ -368,8 +390,8 @@ p {
 .button-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(120px, 200px));
-    gap: 15px;
-    margin: 25px 0;
+    gap: var(--control-gap);
+    margin: var(--control-gap) 0;
     width: 100%;
     max-width: 430px;
 }
@@ -377,7 +399,7 @@ p {
 .kitchen-action {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--control-gap);
 }
 
 .kitchen-parameters {
@@ -504,16 +526,16 @@ body.electron-app .soap-drag-item {
 
 #sida5 .store-points-display {
     position: fixed;
-    top: 76px;
-    right: 35px;
+    top: calc(max(12px, env(safe-area-inset-top)) + 60px);
+    right: max(12px, env(safe-area-inset-right));
     z-index: 5;
     margin: 0;
 }
 
 #sida5 .store-inventory {
     position: fixed;
-    top: 92px;
-    left: 18px;
+    top: calc(max(12px, env(safe-area-inset-top)) + 60px);
+    left: max(12px, env(safe-area-inset-left));
     z-index: 2;
     display: flex;
     flex-wrap: wrap;
@@ -527,8 +549,8 @@ body.electron-app .soap-drag-item {
 
 .kitchen-status-panel {
     position: absolute;
-    top: 92px;
-    left: 18px;
+    top: calc(max(12px, env(safe-area-inset-top)) + 60px);
+    left: max(12px, env(safe-area-inset-left));
     z-index: 2;
     display: flex;
     gap: 4px;
@@ -649,15 +671,15 @@ body.electron-app .soap-drag-item {
 }
 
 #sida3 > h3 {
-    top: 34px;
+    top: var(--page-top-space);
 }
 
 #sida3 > h1 {
-    top: 68px;
+    top: calc(var(--page-top-space) + 34px);
 }
 
 #sida3 > p {
-    top: 122px;
+    top: calc(var(--page-top-space) + 88px);
 }
 
 #sida3 .wash-controls p {
@@ -748,15 +770,16 @@ button {
     font-size: 17px;
     font-weight: bold;
     cursor: pointer;
-    transition: transform 0.2s, opacity 0.2s;
+    min-height: 48px;
+    transition: opacity 0.2s;
     
 }
 
 .button-grid button {
     background: white;
     color: #1f2937;
-    min-height: 60px;
-    margin-top: 20px;
+    min-height: 48px;
+    margin-top: 0;
 }
 
 .primary-btn {
@@ -772,11 +795,11 @@ button {
     background: rgba(255, 255, 255, 0.2);
     color: white;
     border: 2px solid white;
-    margin-top: 20px;
+    margin: 0;
     position:absolute;
-    top: 12px;
+    top: max(12px, env(safe-area-inset-top));
     right:auto;
-    left: 20px;
+    left: max(12px, env(safe-area-inset-left));
 }
 .continue1Btn{
      display: flex;
@@ -788,7 +811,7 @@ button {
     position: absolute;
     justify-content: center;
     align-items: center;
-    bottom: 260px;
+    bottom: max(20px, env(safe-area-inset-bottom));
 }
 
 .select1Btn{
@@ -797,8 +820,8 @@ button {
     color: #1f2937;
     justify-content: center;
     align-items: center; 
-    right: 180px;
-    bottom: 260px;
+    right: max(16px, calc((100% - 430px) / 2));
+    bottom: max(20px, env(safe-area-inset-bottom));
 }   
 
 .select2Btn{
@@ -807,15 +830,14 @@ button {
     color: #1f2937;
     justify-content: center;
     align-items: center; 
-    left: 180px;
-    bottom: 260px;
+    left: max(16px, calc((100% - 430px) / 2));
+    bottom: max(20px, env(safe-area-inset-bottom));
     
 }
 
 /* Effekt när muspekaren är över knappen */
 button:hover {
     opacity: 0.85;
-    transform: scale(1.04);
 }
 
 /* Anpassa till små mobilskärmar */
@@ -826,7 +848,7 @@ button:hover {
     }
 
     .page {
-        padding: 25px 15px;
+        padding: var(--page-top-space) 15px max(88px, env(safe-area-inset-bottom));
     }
 
     #menu .pet-stats {
@@ -852,9 +874,9 @@ button:hover {
     height: 100dvh;
     min-height: 0;
     padding:
-      max(64px, env(safe-area-inset-top))
+    max(88px, calc(env(safe-area-inset-top) + 64px))
       max(14px, env(safe-area-inset-right))
-      max(24px, env(safe-area-inset-bottom))
+    max(88px, calc(env(safe-area-inset-bottom) + 64px))
       max(14px, env(safe-area-inset-left));
     overflow-x: hidden;
   }
@@ -868,7 +890,7 @@ button:hover {
   }
 
   button {
-    min-height: 44px;
+    min-height: 48px;
     padding: 11px 14px;
     font-size: clamp(14px, 4vw, 17px);
   }
@@ -876,8 +898,8 @@ button:hover {
   .button-grid {
     width: min(100%, 430px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin: 14px auto;
+    gap: var(--control-gap);
+    margin: var(--control-gap) auto;
   }
 
   .button-grid button {
@@ -890,10 +912,10 @@ button:hover {
   #menu {
     justify-content: flex-start;
     gap: 8px;
-    padding-top:
-      max(24px, env(safe-area-inset-top))
+    padding:
+      max(88px, calc(env(safe-area-inset-top) + 64px))
       max(14px, env(safe-area-inset-right))
-      max(24px, env(safe-area-inset-bottom))
+      max(88px, calc(env(safe-area-inset-bottom) + 64px))
       max(14px, env(safe-area-inset-left));
   }
 
@@ -951,7 +973,7 @@ button:hover {
   }
 
   #StartBtn {
-    bottom: max(72px, 14svh);
+    margin-bottom: max(24px, 5svh);
   }
 
   #sida3 > h3,
@@ -991,8 +1013,8 @@ button:hover {
   }
 
   .settings-btn {
-    top: 12px;
-    right: 12px;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
   }
 }
 
@@ -1003,14 +1025,18 @@ button:hover {
 }
 
 @media (max-width: 900px) and (max-height: 500px) {
+  :root {
+    --page-top-space: max(72px, calc(env(safe-area-inset-top) + 48px));
+  }
+
   .page {
-    padding-top: max(20px, env(safe-area-inset-top));
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    padding-top: max(72px, calc(env(safe-area-inset-top) + 48px));
+    padding-bottom: max(72px, calc(env(safe-area-inset-bottom) + 48px));
   }
 
   #menu {
-    padding-top: max(16px, env(safe-area-inset-top));
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    padding-top: max(72px, calc(env(safe-area-inset-top) + 48px));
+    padding-bottom: max(72px, calc(env(safe-area-inset-bottom) + 48px));
   }
 
   .button-grid button {
@@ -1083,6 +1109,11 @@ body.electron-app .dairy-page {
 
 .calendar-page {
   overflow-y: auto;
+  justify-content: flex-start;
+}
+
+.dairy-page {
+  justify-content: flex-start;
 }
 
 body.electron-app .calendar-page {
@@ -1275,8 +1306,10 @@ body.electron-app .calendar-page {
 
 .game-back-btn {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: auto;
+    right: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
     z-index: 4;
     margin: 0;
     background: rgba(0, 0, 0, 0.5);
@@ -1397,7 +1430,8 @@ body.electron-app .car-game-page {
 }
 .message3 {
   position: fixed;
-  top: 12px;
+  top: auto;
+  bottom: max(12px, env(safe-area-inset-bottom));
   left: 12px;
   z-index: 6;
   width: auto;
@@ -1574,7 +1608,7 @@ body.electron-app .car-game-page {
 @media (max-width: 1100px) {
   .calendar-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 6px;
+    gap: var(--control-gap);
     width: min(100%, 420px);
   }
 

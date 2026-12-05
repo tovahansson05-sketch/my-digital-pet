@@ -1,6 +1,6 @@
 # My Digital Pet
 
-Each game page fills the device's visible browser screen and adapts to desktop browsers, tablets, and phones, including small landscape screens. If a page has more content than fits, it scrolls inside the game instead of changing the browser window size.
+Each game page fills the device's visible browser screen and adapts to desktop browsers, tablets, and phones, including small landscape screens. Buttons use consistent spacing and navigation controls stay clear of page content. If a page has more content than fits, it scrolls inside the game instead of changing the browser window size.
 
 ## Publish on GitHub Pages
 
