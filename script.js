@@ -23,6 +23,22 @@ let soapDragHasMoved = false;
 let soapDragPassedOverPet = false;
 const petPositions = new Map();
 
+function getPetSize() {
+  if (window.innerWidth <= 900 && window.innerHeight <= 500) {
+    return Math.min(window.innerWidth * 0.3, window.innerHeight * 0.2);
+  }
+  if (window.innerWidth <= 1100) {
+    return Math.min(window.innerWidth * 0.4, window.innerHeight * 0.3);
+  }
+  return Math.min(window.innerWidth * 0.6, 360);
+}
+
+function getPetLeft(size) {
+  return window.innerWidth > 600 && window.innerWidth <= 1100
+    ? 14
+    : (window.innerWidth - size) / 2;
+}
+
 function updateSelectedPet(pageId) {
   const selectedPet = document.getElementById("selected-pet");
   const selectedPage = document.getElementById(pageId);
@@ -47,13 +63,19 @@ function updateSelectedPet(pageId) {
   );
   let petPosition = petPositions.get(pageId);
   if (!petPosition && isCenteredPetPage) {
-    const size = Math.min(window.innerWidth * 0.6, 360);
+    const size = getPetSize();
     const floorTop = document
       .querySelector(".window-bottom-line")
       .getBoundingClientRect().top;
     petPosition = {
-      left: (window.innerWidth - size) / 2,
-      top: Math.max(0, floorTop - size + size * 0.12),
+      left: getPetLeft(size),
+      top: Math.max(
+        0,
+        Math.min(
+          floorTop - size + size * 0.12,
+          window.innerHeight - size,
+        ),
+      ),
     };
     petPositions.set(pageId, petPosition);
   }
@@ -390,8 +412,27 @@ window.addEventListener("pointermove", moveSoapDrag);
 window.addEventListener("pointerup", finishSoapDrag);
 window.addEventListener("pointercancel", (event) => finishSoapDrag(event, true));
 window.addEventListener("resize", () => {
-  if (document.querySelector(".page:not(.hidden)")?.id === "sida3") {
-    updateSelectedPet("sida3");
+  const activePageId = document.querySelector(".page:not(.hidden)")?.id;
+  if (!activePageId) return;
+
+  if (["menu", "sida1", "sida2", "sida3", "sida7"].includes(activePageId)) {
+    if (activePageId !== "sida3") {
+      const size = getPetSize();
+      const floorTop = document
+        .querySelector(".window-bottom-line")
+        .getBoundingClientRect().top;
+      petPositions.set(activePageId, {
+        left: getPetLeft(size),
+        top: Math.max(
+          0,
+          Math.min(
+            floorTop - size * 0.88,
+            window.innerHeight - size,
+          ),
+        ),
+      });
+    }
+    updateSelectedPet(activePageId);
   }
 });
 

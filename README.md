@@ -1,5 +1,7 @@
 # My Digital Pet
 
+The game layout adapts to desktop browsers, tablets, and phones, including small landscape screens.
+
 ## Publish on GitHub Pages
 
 1. Create a GitHub repository and add this project to it. Anyone who should be able to visit the website must have access to the published Pages site. On GitHub Free, use a public repository for a public Pages site.
